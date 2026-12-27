@@ -23,6 +23,15 @@ func newTestHermes(t *testing.T, script string) *Hermes {
 	return &Hermes{Binary: script, Provider: "nous", ModelListCmd: script}
 }
 
+func TestDefaultModelListCmdSendsProxyToken(t *testing.T) {
+	if !strings.Contains(defaultModelListCmd, "proxy_token") {
+		t.Fatal("default model list command should read the hermes proxy token")
+	}
+	if !strings.Contains(defaultModelListCmd, "Authorization: Bearer") {
+		t.Fatal("default model list command should send the proxy bearer token")
+	}
+}
+
 func TestParseModelIDsJSON(t *testing.T) {
 	cases := []struct {
 		name string

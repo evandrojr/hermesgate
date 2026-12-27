@@ -22,7 +22,7 @@ import (
 // that proxy on a short-lived free port, fetches the list and stops it again.
 //
 // Placeholders: {hermes}, {provider}, {port}.
-const defaultModelListCmd = `"{hermes}" proxy start --provider "{provider}" --port {port} >/dev/null 2>&1 & h=$!; trap "kill $h 2>/dev/null" EXIT; i=0; while [ $i -lt 75 ]; do curl -sf -m 2 http://127.0.0.1:{port}/v1/models && exit 0; kill -0 $h 2>/dev/null || exit 1; i=$((i+1)); sleep 0.2; done; exit 1`
+const defaultModelListCmd = `"{hermes}" proxy start --provider "{provider}" --port {port} >/dev/null 2>&1 & h=$!; trap "kill $h 2>/dev/null" EXIT; i=0; while [ $i -lt 75 ]; do tok="$(cat "${HERMES_HOME:-$HOME/.hermes}/proxy_token" 2>/dev/null)" || tok=""; set --; [ -n "$tok" ] && set -- -H "Authorization: Bearer $tok"; curl -sf -m 2 "$@" http://127.0.0.1:{port}/v1/models && exit 0; kill -0 $h 2>/dev/null || exit 1; i=$((i+1)); sleep 0.2; done; exit 1`
 
 // Hermes wraps the hermes CLI: listing the models it can reach, picking a
 // :free one and running a one-shot prompt.
