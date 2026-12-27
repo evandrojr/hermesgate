@@ -118,6 +118,10 @@ done; exit 1
 ```
 
 (one line in the code). Placeholders: `{hermes}`, `{provider}`, `{port}`.
+`hermes proxy start` requires its own bearer token, which it creates in
+`${HERMES_HOME:-$HOME/.hermes}/proxy_token`; the default command reads that
+file and sends `Authorization: Bearer <token>` to `/v1/models`. Without the
+header the proxy answers 401 and the model list fails.
 The command runs through `/bin/sh -c` (or `cmd /C` on Windows), so any shell
 pipeline works. It needs `curl` on `PATH`.
 
